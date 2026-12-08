@@ -1,0 +1,23 @@
+# Lokal PostgreSQL-database til udvikling. Start med: docker compose up -d
+# Værdier læses fra filen ".env" (se .env.example).
+services:
+  postgres:
+    image: postgres:17
+    container_name: minihotel-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-minihotel}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Kopier .env.example til .env og udfyld POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB:-minihotel}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - minihotel_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  minihotel_pgdata:

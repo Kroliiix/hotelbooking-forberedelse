@@ -1,0 +1,15 @@
+# Alle tekstfiler gemmes og tjekkes ud med LF, uanset operativsystem
+* text=auto eol=lf
+
+# Binære filer må aldrig ændres af Git
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.eot binary
+*.dll binary
+*.zip binary
